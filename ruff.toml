@@ -1,0 +1,7 @@
+line-length = 200
+target-version = "py313"
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+[lint.per-file-ignores]
+"powerbi/pbip.py" = ["E101"]  # TMDL is indented with tabs
+"*/build.py" = ["E501"]  # sentences shown on the page
