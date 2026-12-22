@@ -1,0 +1,41 @@
+name: Daily update
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # 08:00 in Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: daily
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download and check # fails, and writes nothing, if a source is empty, old or out of range
+        run: python -m extract.sources
+      - name: Forecast the next seven days
+        run: python -m analysis.live
+      - run: python -m dashboard.build
+      - run: pytest -q
+      - name: Save the new data and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data dashboard/data.json
+          git diff --cached --quiet && echo "nothing new" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Atualiza a previsão de $(date +%F)"
+          git push
+          gh workflow run pages.yml
