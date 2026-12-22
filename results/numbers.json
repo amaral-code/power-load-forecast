@@ -1,0 +1,144 @@
+{
+  "from": "2025-12-01",
+  "to": "2026-11-30",
+  "hours": 35040,
+  "day": {
+    "week_ago": 4.739,
+    "four_weeks": 4.291,
+    "linear": 2.311,
+    "boosted": 2.272,
+    "mix": 2.167,
+    "no_heat": 2.441
+  },
+  "week": {
+    "week_ago": 4.739,
+    "four_weeks": 4.291,
+    "linear": 3.428,
+    "boosted": 3.689,
+    "mix": 3.413,
+    "no_heat": 3.942
+  },
+  "day_gain": {
+    "gain": 2.572,
+    "low": 2.254,
+    "high": 2.902
+  },
+  "week_gain": {
+    "gain": 1.325,
+    "low": 1.053,
+    "high": 1.601
+  },
+  "operator": {
+    "schedule": 3.204,
+    "ours": 2.167,
+    "ours_older": 2.746,
+    "gain_older": {
+      "gain": 0.458,
+      "low": 0.283,
+      "high": 0.662
+    },
+    "schedule_bias": -1.706,
+    "areas": {
+      "N": {
+        "schedule": 2.906,
+        "ours": 1.854,
+        "ours_older": 2.21
+      },
+      "NE": {
+        "schedule": 3.008,
+        "ours": 1.985,
+        "ours_older": 2.411
+      },
+      "S": {
+        "schedule": 4.266,
+        "ours": 2.976,
+        "ours_older": 3.832
+      },
+      "SE": {
+        "schedule": 2.637,
+        "ours": 1.852,
+        "ours_older": 2.533
+      }
+    }
+  },
+  "hot_days_southeast": {
+    "days": 28,
+    "week_ago_hot": 7.294,
+    "no_heat_hot": 3.464,
+    "boosted_hot": 2.662,
+    "mix_hot": 2.611,
+    "week_ago_mild": 5.021,
+    "no_heat_mild": 2.187,
+    "boosted_mild": 1.9,
+    "mix_mild": 1.798
+  },
+  "holidays": {
+    "days": 15,
+    "week_ago": 10.993,
+    "mix": 4.067,
+    "schedule": 4.045
+  },
+  "heat": {
+    "SE": {
+      "percent_per_degree": 1.767,
+      "low": 1.591,
+      "high": 1.942,
+      "mw_per_degree": 944.937,
+      "days": 1286,
+      "heat_on_top20": 32.965,
+      "heat_median": 28.008,
+      "share_of_top20": 13.034
+    },
+    "S": {
+      "percent_per_degree": 3.37,
+      "low": 3.063,
+      "high": 3.677,
+      "mw_per_degree": 591.246,
+      "days": 1261,
+      "heat_on_top20": 31.635,
+      "heat_median": 24.637,
+      "share_of_top20": 20.002
+    },
+    "NE": {
+      "percent_per_degree": 3.171,
+      "low": 2.77,
+      "high": 3.573,
+      "mw_per_degree": 503.217,
+      "days": 535,
+      "heat_on_top20": 31.527,
+      "heat_median": 29.799,
+      "share_of_top20": 18.882
+    },
+    "N": {
+      "percent_per_degree": 2.685,
+      "low": 2.443,
+      "high": 2.926,
+      "mw_per_degree": 258.106,
+      "days": 1254,
+      "heat_on_top20": 34.85,
+      "heat_median": 31.992,
+      "share_of_top20": 23.019
+    }
+  },
+  "band": {
+    "1": 78.322,
+    "2": 77.44,
+    "3": 76.63,
+    "4": 76.21,
+    "5": 75.947,
+    "6": 75.459,
+    "7": 75.454
+  },
+  "cost": {
+    "week_ago": 7057.75,
+    "mix": 2922.115,
+    "schedule": 4297.818,
+    "energy_twh": 730.387,
+    "saved_per_mwh": 5.662,
+    "average_price": 194.666
+  },
+  "worst_hour": 13,
+  "best_hour": 4,
+  "worst_hour_mape": 3.057,
+  "best_hour_mape": 1.568
+}
