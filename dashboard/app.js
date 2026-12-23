@@ -37,7 +37,7 @@ const legend = names => names.length < 2 ? null : $('div', { class: 'legend' },
 const draw = {
   // {x:[labels], series:[{name, y:[...], lo?, hi?}], ref?:{y,label}, zero?}
   line(c, d, width) {
-    const W = width, H = 300, L = 52, R = 14, T = 10, B = 28, f = c.format;
+    const W = width, H = 300, L = 60, R = 14, T = 10, B = 28, f = c.format;
     const all = d.series.flatMap(s => [...s.y, ...(s.lo || []), ...(s.hi || [])]).filter(v => v !== null);
     if (d.ref) all.push(d.ref.y);
     let lo = Math.min(...all), hi = Math.max(...all);
@@ -48,7 +48,7 @@ const draw = {
     const ts = ticks(lo, hi);
     ts.forEach(t => svg.append($('line', { x1: L, x2: W - R, y1: Y(t), y2: Y(t), stroke: 'var(--grid)' }),
       $('text', { x: L - 8, y: Y(t) + 4, 'text-anchor': 'end' }, tickFmt(t, ts, f))));
-    const k = Math.max(1, Math.ceil(n / Math.floor((W - L) / 104)));
+    const k = Math.max(1, Math.ceil(n / Math.floor((W - L) / 128)));
     d.x.forEach((x, i) => i % k === 0 && svg.append($('text', { x: X(i), y: H - 6, 'text-anchor': i ? (i === d.x.length - 1 ? 'end' : 'middle') : 'start' }, x)));
     const path = (ys, back) => { let s = '', pen = false; ys.forEach((v, i) => { if (v === null) { pen = false; return; } s += `${pen || back ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; }); return s; };
     d.series.forEach((s, j) => {
@@ -75,7 +75,7 @@ const draw = {
   // {rows:[{label, v:[...], lo?, hi?, note?}], names?:[...], ref?}
   bar(c, d, width) {
     const f = c.format, m = d.rows[0].v.length, bh = m > 1 ? 11 : 16, rh = m * (bh + 2) + 10, W = width, T = 4;
-    const L = Math.min(W * .42, 12 + 6.7 * Math.max(...d.rows.map(r => r.label.length))), R = 62;
+    const L = Math.min(W * .42, 18 + 6.9 * Math.max(...d.rows.map(r => r.label.length))), R = 62;
     const all = d.rows.flatMap(r => [...r.v, r.lo ?? null, r.hi ?? null]).filter(v => v !== null);
     if (d.ref) all.push(d.ref.y);
     const lo = Math.min(0, ...all), hi = Math.max(0, ...all), L2 = lo < 0 ? L + 48 : L;
@@ -86,7 +86,7 @@ const draw = {
       svg.append($('text', { x: L - 8, y: y0 + (rh - 10) / 2 + 4, 'text-anchor': 'end' }, r.label.length > max ? r.label.slice(0, max - 1) + '…' : r.label));
       r.v.forEach((v, j) => {
         if (v === null) return;
-        const x0 = X(0), x1 = X(v), w = Math.abs(x1 - x0), y = y0 + j * (bh + 2), q = Math.min(4, w), s = v < 0 ? -1 : 1;
+        const x0 = X(0), x1 = X(v), w = Math.abs(x1 - x0), y = y0 + j * (bh + 2), q = 0, s = v < 0 ? -1 : 1;
         svg.append($('path', { d: `M${x0},${y}H${x1 - s * q}q${s * q},0 ${s * q},${q}V${y + bh - q}q0,${q} ${-s * q},${q}H${x0}Z`, fill: v < 0 && m === 1 && c.diverging ? color(7) : color(j) }));
         const end = r.lo !== undefined && r.lo !== null ? (v < 0 ? X(r.lo) : X(r.hi)) : x1;
         if (r.lo !== undefined && r.lo !== null) svg.append($('line', { x1: X(r.lo), x2: X(r.hi), y1: y + bh / 2, y2: y + bh / 2, stroke: 'var(--ink)', 'stroke-width': 1.5 }));
@@ -102,7 +102,7 @@ const draw = {
   },
   // {rows:[labels], cols:[labels], z:[[...]]}
   heat(c, d, width) {
-    const W = width, L = 12 + 6.7 * Math.max(...d.rows.map(r => r.length)), T = 20, ch = Math.max(16, Math.min(26, 420 / d.rows.length));
+    const W = width, L = 18 + 6.9 * Math.max(...d.rows.map(r => r.length)), T = 20, ch = Math.max(16, Math.min(26, 420 / d.rows.length));
     const cw = (W - L) / d.cols.length, H = T + ch * d.rows.length, vals = d.z.flat().filter(v => v !== null);
     const lo = c.min ?? Math.min(...vals), hi = c.max ?? Math.max(...vals);
     const svg = $('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': c.title });
@@ -110,7 +110,7 @@ const draw = {
     d.cols.forEach((x, j) => j % k === 0 && svg.append($('text', { x: L + (j + .5) * cw, y: 13, 'text-anchor': 'middle' }, x)));
     d.rows.forEach((r, i) => {
       svg.append($('text', { x: L - 8, y: T + (i + .5) * ch + 4, 'text-anchor': 'end' }, r));
-      d.z[i].forEach((v, j) => svg.append($('rect', { x: L + j * cw, y: T + i * ch, width: Math.max(1, cw - 2), height: ch - 2, rx: 2,
+      d.z[i].forEach((v, j) => svg.append($('rect', { x: L + j * cw, y: T + i * ch, width: Math.max(1, cw - 2), height: ch - 2,
         fill: v === null ? 'var(--neutral)' : `color-mix(in oklab, var(--s1) ${Math.round(6 + 94 * Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1))))}%, var(--surface))`,
         onpointermove: e => show(e, `${r}, ${d.cols[j]}`, [['', fmt(v, c.format)]]), onpointerleave: hide })));
     });
@@ -126,7 +126,7 @@ const draw = {
       const v = d.values[uf] ?? null, p = v === null ? 0 : Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)));
       const style = v !== null && p > .55 ? 'fill:#fff' : 'fill:var(--ink)';
       svg.append($('g', { onpointermove: e => show(e, uf, [['', fmt(v, c.format)], ...(d.notes?.[uf] ? [['', d.notes[uf]]] : [])]), onpointerleave: hide },
-        $('rect', { x: x0 + cx * s, y: cy * s, width: s - 3, height: s - 3, rx: 5, fill: v === null ? 'var(--neutral)' : `color-mix(in oklab, var(--s1) ${Math.round(8 + 92 * p)}%, var(--surface))` }),
+        $('rect', { x: x0 + cx * s, y: cy * s, width: s - 3, height: s - 3, fill: v === null ? 'var(--neutral)' : `color-mix(in oklab, var(--s1) ${Math.round(8 + 92 * p)}%, var(--surface))` }),
         $('text', { x: x0 + (cx + .5) * s - 1.5, y: (cy + .42) * s, 'text-anchor': 'middle', style: style + ';font-weight:600' }, uf),
         $('text', { x: x0 + (cx + .5) * s - 1.5, y: (cy + .72) * s, 'text-anchor': 'middle', style: style + ';font-size:11px' }, fmt(v, c.format))));
     }
@@ -159,7 +159,7 @@ const card = (c, state) => {
   let table = false;
   const render = () => {
     const d = c.by ? c.data[state[c.by]] : c.data;
-    const w = Math.max(280, el.clientWidth - 34);
+    const w = Math.max(280, el.clientWidth);
     body.replaceChildren(...(d ? (table ? draw.table(c, asTable(c, d)) : draw[c.type](c, d, w)) : [$('p', { class: 'note' }, 'No data for this choice.')]).filter(Boolean));
   };
   const toggle = ['table', 'calc'].includes(c.type) ? null : $('button', { type: 'button', 'aria-pressed': 'false', onclick: e => { table = !table; e.target.textContent = table ? 'Chart' : 'Table'; e.target.setAttribute('aria-pressed', table); render(); } }, 'Table');
@@ -176,7 +176,10 @@ fetch('data.json').then(r => { if (!r.ok) throw Error(r.status); return r.json()
     const s = $('select', { onchange: e => { state[f.key] = e.target.value; draws(); } }, ...f.options.map(o => $('option', { value: o, ...(o === state[f.key] ? { selected: '' } : {}) }, o)));
     return $('label', {}, f.label, s);
   });
-  app.replaceChildren($('h1', {}, D.title), $('p', { class: 'lede' }, D.question), $('div', { class: 'answer' }, D.answer),
+  app.replaceChildren(
+    $('header', { class: 'top' }, $('b', {}, 'Miguel Amaral'), $('nav', {}, $('a', { href: 'https://amaral-code.github.io/' }, 'All projects'), $('a', { href: D.repo }, 'Code and method'))),
+    $('h1', {}, D.title), $('p', { class: 'lede' }, D.question),
+    $('section', { class: 'answer' }, $('h2', {}, 'In short'), $('p', {}, D.answer)),
     $('div', { class: 'kpis' }, ...D.kpis.map(k => $('div', { class: 'kpi' }, $('span', {}, k.label), $('b', {}, k.value), $('small', {}, k.note || '')))),
     filters.length ? $('div', { class: 'filters' }, ...filters) : '', $('div', { class: 'grid' }, ...cards),
     $('footer', {}, D.source + ' ', $('a', { href: D.repo }, 'Code and method')));
